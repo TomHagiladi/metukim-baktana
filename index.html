@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מתוקים בקטנה | עוגיות ושוקולד דובאי בקדימה</title>
+  <meta name="description" content="מתוקים בקטנה - עוגיות מעוצבות ושוקולד דובאי, מוכנים באהבה ישר מהמטבח של אוריאן. משלוחים בקדימה.">
+  <meta property="og:title" content="מתוקים בקטנה | עוגיות ושוקולד דובאי">
+  <meta property="og:description" content="עוגיות מעוצבות ושוקולד דובאי, מוכנים באהבה. משלוחים בקדימה.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Fonts: Secular One (display) + Heebo (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Secular+One&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      --color-bg: #FFF8F0;
+      --color-surface: #F5E6D0;
+      --color-surface-dark: #E8D5BC;
+      --color-chocolate: #5C3D2E;
+      --color-chocolate-light: #8B6748;
+      --color-pink: #E8A0BF;
+      --color-pink-light: #F2C8DC;
+      --color-gold: #F5C842;
+      --color-gold-dark: #D4A830;
+      --color-green: #7AB87A;
+      --color-green-dark: #5A9A5A;
+      --color-red: #C94040;
+      --color-sprinkle-blue: #4A90D9;
+      --color-white: #FFFFFF;
+
+      --font-display: 'Secular One', sans-serif;
+      --font-body: 'Heebo', sans-serif;
+
+      --shadow-sm: 0 2px 8px rgba(92, 61, 46, 0.08);
+      --shadow-md: 0 4px 16px rgba(92, 61, 46, 0.12);
+      --shadow-lg: 0 8px 32px rgba(92, 61, 46, 0.16);
+      --shadow-polaroid: 0 4px 12px rgba(92, 61, 46, 0.15), 0 1px 3px rgba(92, 61, 46, 0.1);
+      --shadow-polaroid-hover: 0 8px 24px rgba(92, 61, 46, 0.2), 0 2px 6px rgba(92, 61, 46, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-round: 50%;
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-chocolate);
+      background-color: var(--color-bg);
+      line-height: 1.7;
+      font-weight: 400;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle baking paper texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: -1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--color-chocolate); }
+    button { cursor: pointer; font-family: var(--font-body); }
+
+    /* ===== SKIP LINK ===== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      right: 0;
+      background: var(--color-chocolate);
+      color: var(--color-white);
+      padding: 12px 24px;
+      z-index: 1000;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 0 0 0 var(--radius-sm);
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      line-height: 1.3;
+    }
+
+    h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+    h2 { font-size: clamp(1.5rem, 4vw, 2.2rem); }
+    h3 { font-size: clamp(1.1rem, 3vw, 1.4rem); }
+
+    /* ===== LAYOUT ===== */
+    .section-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 64px 0;
+    }
+
+    /* ===== DECORATIVE SPRINKLES ===== */
+    .sprinkle {
+      position: absolute;
+      border-radius: var(--radius-round);
+      pointer-events: none;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      text-align: center;
+      padding: 48px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo {
+      width: clamp(180px, 40vw, 280px);
+      margin: 0 auto 24px;
+      border-radius: var(--radius-round);
+      filter: drop-shadow(0 6px 20px rgba(92, 61, 46, 0.2));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero h1 {
+      color: var(--color-chocolate);
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--color-chocolate-light);
+      font-weight: 300;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-top: 20px;
+      background: var(--color-surface);
+      border: 2px dashed var(--color-surface-dark);
+      padding: 8px 24px;
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+      color: var(--color-chocolate-light);
+    }
+
+    /* Decorative sprinkles in hero */
+    .hero .sprinkle:nth-child(1) { width: 8px; height: 8px; background: var(--color-pink); top: 15%; right: 10%; }
+    .hero .sprinkle:nth-child(2) { width: 6px; height: 6px; background: var(--color-gold); top: 25%; left: 8%; }
+    .hero .sprinkle:nth-child(3) { width: 10px; height: 10px; background: var(--color-sprinkle-blue); bottom: 20%; right: 15%; }
+    .hero .sprinkle:nth-child(4) { width: 7px; height: 7px; background: var(--color-green); bottom: 30%; left: 12%; }
+    .hero .sprinkle:nth-child(5) { width: 5px; height: 5px; background: var(--color-red); top: 40%; right: 5%; }
+    .hero .sprinkle:nth-child(6) { width: 9px; height: 9px; background: var(--color-gold); top: 60%; left: 5%; }
+
+    /* ===== ABOUT ===== */
+    .about {
+      background: var(--color-surface);
+      position: relative;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: var(--color-bg);
+      clip-path: ellipse(52% 100% at 50% 0%);
+    }
+
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .about-delivery {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-white);
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      color: var(--color-chocolate);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-sticker {
+      width: clamp(120px, 20vw, 180px);
+      flex-shrink: 0;
+      border-radius: var(--radius-round);
+      filter: drop-shadow(0 4px 12px rgba(92, 61, 46, 0.15));
+    }
+
+    /* ===== COOKIE GALLERY ===== */
+    .cookies {
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--color-chocolate-light);
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .price-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
+      color: var(--color-chocolate);
+      padding: 6px 20px;
+      border-radius: var(--radius-lg);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      margin-top: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Polaroid Gallery */
+    .polaroid-gallery {
+      columns: 3;
+      column-gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .polaroid {
+      break-inside: avoid;
+      background: var(--color-white);
+      padding: 10px 10px 28px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      box-shadow: var(--shadow-polaroid);
+      transform: rotate(var(--rotate, 0deg));
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .polaroid:hover, .polaroid:focus-visible {
+      transform: rotate(0deg) scale(1.03);
+      box-shadow: var(--shadow-polaroid-hover);
+      z-index: 2;
+    }
+
+    .polaroid img {
+      width: 100%;
+      border-radius: 2px;
+      aspect-ratio: 1;
+      object-fit: cover;
+    }
+
+    /* ===== DUBAI CHOCOLATE ===== */
+    .dubai-section {
+      background: var(--color-surface);
+      position: relative;
+    }
+
+    .dubai-section::before {
+      content: '';
+      position: absolute;
+      top: -24px;
+      left: 0;
+      right: 0;
+      height: 24px;
+      background: var(--color-bg);
+      clip-path: ellipse(52% 100% at 50% 0%);
+    }
+
+    .dubai-products {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .dubai-card {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease;
+    }
+
+    .dubai-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .dubai-card img {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      aspect-ratio: 2/3;
+      object-fit: cover;
+    }
+
+    .dubai-card h3 {
+      margin-bottom: 8px;
+    }
+
+    .dubai-card .price-tag {
+      margin-top: 8px;
+    }
+
+    .placeholder-img {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: linear-gradient(135deg, var(--color-surface), var(--color-surface-dark));
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--color-chocolate-light);
+    }
+
+    .placeholder-img svg {
+      width: 48px;
+      height: 48px;
+      opacity: 0.5;
+    }
+
+    /* ===== ORDER FORM ===== */
+    .order-section {
+      position: relative;
+    }
+
+    .order-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--color-white);
+      padding: 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .form-group label .required {
+      color: var(--color-red);
+      margin-inline-start: 4px;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="tel"],
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--color-surface-dark);
+      border-radius: var(--radius-sm);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      color: var(--color-chocolate);
+      background: var(--color-bg);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--color-pink);
+      box-shadow: 0 0 0 3px rgba(232, 160, 191, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Product Selector */
+    .product-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .product-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--color-bg);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .product-row.active {
+      border-color: var(--color-pink-light);
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+
+    .product-price {
+      font-size: 0.9rem;
+      color: var(--color-chocolate-light);
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--color-surface-dark);
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-chocolate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      user-select: none;
+      line-height: 1;
+    }
+
+    .qty-btn:hover {
+      background: var(--color-surface);
+      border-color: var(--color-chocolate-light);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.95);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .qty-btn:focus-visible {
+      outline: 2px solid var(--color-pink);
+      outline-offset: 2px;
+    }
+
+    .qty-display {
+      width: 44px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-family: var(--font-display);
+      color: var(--color-chocolate);
+    }
+
+    /* Order Summary */
+    .order-summary {
+      background: linear-gradient(135deg, var(--color-surface), #F0DCC4);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-top: 24px;
+      margin-bottom: 24px;
+    }
+
+    .summary-title {
+      font-family: var(--font-display);
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      font-size: 0.95rem;
+    }
+
+    .summary-line.hidden {
+      display: none;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 2px dashed var(--color-surface-dark);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--color-chocolate);
+    }
+
+    .summary-empty {
+      text-align: center;
+      color: var(--color-chocolate-light);
+      font-size: 0.95rem;
+      padding: 8px 0;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--color-pink), #D48AAF);
+      color: var(--color-white);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid var(--color-gold);
+      outline-offset: 3px;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-error {
+      color: var(--color-red);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* ===== CONFIRMATION ===== */
+    .confirmation {
+      display: none;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      background: var(--color-white);
+      padding: 40px 32px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .confirmation.show {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .confirm-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--color-green);
+      border-radius: var(--radius-round);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .confirm-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: var(--color-white);
+    }
+
+    .confirmation h2 {
+      color: var(--color-green-dark);
+      margin-bottom: 16px;
+    }
+
+    .confirm-summary {
+      text-align: start;
+      background: var(--color-bg);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      margin: 20px 0;
+    }
+
+    .confirm-summary .summary-line {
+      padding: 6px 0;
+    }
+
+    .paybox-section {
+      margin-top: 28px;
+      padding: 24px;
+      background: linear-gradient(135deg, #EFF8EF, #E0F0E0);
+      border-radius: var(--radius-md);
+      border: 2px solid var(--color-green);
+    }
+
+    .paybox-section h3 {
+      margin-bottom: 12px;
+      color: var(--color-chocolate);
+    }
+
+    .paybox-steps {
+      text-align: start;
+      list-style: none;
+      counter-reset: steps;
+      margin: 16px 0;
+    }
+
+    .paybox-steps li {
+      counter-increment: steps;
+      padding: 8px 0;
+      padding-inline-start: 36px;
+      position: relative;
+      font-size: 0.95rem;
+    }
+
+    .paybox-steps li::before {
+      content: counter(steps);
+      position: absolute;
+      inset-inline-start: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--color-green);
+      color: var(--color-white);
+      border-radius: var(--radius-round);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .paybox-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 14px 40px;
+      background: linear-gradient(135deg, var(--color-green), var(--color-green-dark));
+      color: var(--color-white);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      text-decoration: none;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s ease;
+    }
+
+    .paybox-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      color: var(--color-white);
+    }
+
+    .paybox-btn:focus-visible {
+      outline: 3px solid var(--color-gold);
+      outline-offset: 3px;
+    }
+
+    .new-order-btn {
+      margin-top: 24px;
+      padding: 12px 32px;
+      background: transparent;
+      border: 2px solid var(--color-surface-dark);
+      border-radius: var(--radius-md);
+      color: var(--color-chocolate-light);
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .new-order-btn:hover {
+      border-color: var(--color-chocolate-light);
+      color: var(--color-chocolate);
+    }
+
+    /* ===== LIGHTBOX ===== */
+    .lightbox {
+      border: none;
+      padding: 0;
+      background: transparent;
+      max-width: 90vw;
+      max-height: 90vh;
+    }
+
+    .lightbox::backdrop {
+      background: rgba(40, 25, 18, 0.85);
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: var(--radius-sm);
+      object-fit: contain;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: none;
+      border: none;
+      color: var(--color-white);
+      font-size: 2rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 2px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--color-chocolate);
+      color: var(--color-surface);
+      text-align: center;
+      padding: 32px 24px;
+    }
+
+    .footer-logo {
+      width: 60px;
+      margin: 0 auto 12px;
+      border-radius: var(--radius-round);
+      opacity: 0.9;
+    }
+
+    .footer p {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .footer-delivery {
+      opacity: 0.9 !important;
+      font-size: 0.95rem !important;
+      margin-bottom: 4px;
+    }
+
+    /* ===== ACCESSIBILITY STATEMENT LINK ===== */
+    .a11y-link {
+      color: var(--color-surface);
+      text-decoration: underline;
+      opacity: 0.6;
+      font-size: 0.8rem;
+    }
+
+    .a11y-link:hover {
+      opacity: 1;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      section { padding: 48px 0; }
+
+      .about-content {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .about-sticker {
+        width: 120px;
+      }
+
+      .polaroid-gallery {
+        columns: 2;
+        column-gap: 16px;
+      }
+
+      .polaroid {
+        margin-bottom: 16px;
+      }
+
+      .dubai-products {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+      }
+
+      .order-form {
+        padding: 24px 20px;
+      }
+
+      .product-row {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .qty-stepper {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .polaroid-gallery {
+        columns: 2;
+        column-gap: 12px;
+      }
+
+      .hero-logo {
+        width: 160px;
+      }
+    }
+
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo {
+        animation: none;
+      }
+
+      .polaroid {
+        transition: none;
+      }
+
+      .dubai-card {
+        transition: none;
+      }
+
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== PRINT ===== */
+    @media print {
+      .order-section, .footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip to content -->
+  <a href="#order" class="skip-link">דלגו להזמנה</a>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" role="banner">
+    <span class="sprinkle" aria-hidden="true"></span>
+    <span class="sprinkle" aria-hidden="true"></span>
+    <span class="sprinkle" aria-hidden="true"></span>
+    <span class="sprinkle" aria-hidden="true"></span>
+    <span class="sprinkle" aria-hidden="true"></span>
+    <span class="sprinkle" aria-hidden="true"></span>
+
+    <div class="section-container">
+      <img
+        src="assets/logo.webp"
+        alt="לוגו מתוקים בקטנה - ילדה מחזיקה שוקולד ועוגייה"
+        class="hero-logo"
+        width="400"
+        height="218"
+      >
+      <h1>מתוקים בקטנה</h1>
+      <p class="hero-subtitle">עוגיות ושוקולד דובאי &mdash; מוכנים באהבה</p>
+      <div class="hero-badge">משלוחים בקדימה בלבד</div>
+    </div>
+  </header>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" aria-labelledby="about-title">
+    <div class="section-container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2 id="about-title">קצת עלינו</h2>
+          <p>
+            היי! אני אוריאן, בת 10 מקדימה, ואני אוהבת להכין דברים מתוקים.
+            התחלתי להכין עוגיות מעוצבות ושוקולד דובאי ביתי, וכולם אמרו שזה טעים
+            אז החלטתי לפתוח עסק קטן משלי.
+          </p>
+          <p>
+            כל עוגייה מוכנה בעבודת יד עם המון אהבה.
+            אפשר להזמין ולקבל משלוח ישר עד הבית בקדימה!
+          </p>
+          <div class="about-delivery">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            משלוחים בקדימה בלבד
+          </div>
+        </div>
+        <img
+          src="assets/sticker.webp"
+          alt=""
+          class="about-sticker"
+          width="300"
+          height="300"
+          aria-hidden="true"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COOKIE GALLERY ===== -->
+  <section class="cookies" aria-labelledby="cookies-title">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 id="cookies-title">העוגיות שלנו</h2>
+        <p>כל עוגייה היא יצירה ייחודית! לא ניתן לבחור עוגייה ספציפית &mdash; כל הזמנה היא הפתעה מתוקה</p>
+        <div class="price-tag">12 &#8362; לעוגייה</div>
+      </div>
+
+      <div class="polaroid-gallery" role="list" aria-label="גלריית עוגיות">
+        <div class="polaroid" role="listitem" style="--rotate: -3deg" tabindex="0" data-img="assets/photos/cookie-01.webp">
+          <img src="assets/photos/cookie-01.webp" alt="עוגייה מעוצבת עם סוכריות צבעוניות בצורת חיוך" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: 2deg" tabindex="0" data-img="assets/photos/cookie-02.webp">
+          <img src="assets/photos/cookie-02.webp" alt="עוגייה מכוסה בסוכריות צבעוניות ירוקות וכתומות" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: -1.5deg" tabindex="0" data-img="assets/photos/cookie-03.webp">
+          <img src="assets/photos/cookie-03.webp" alt="עוגייה עם שוקולד לבן, סוכריות וסוכר צבעוני" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: 3.5deg" tabindex="0" data-img="assets/photos/cookie-04.webp">
+          <img src="assets/photos/cookie-04.webp" alt="עוגייה עם סוכריות צבעוניות וסוכר דקורטיבי" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: -2.5deg" tabindex="0" data-img="assets/photos/cookie-05.webp">
+          <img src="assets/photos/cookie-05.webp" alt="עוגייה עם שוקולד חלב וסוכריות כחולות" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: 1deg" tabindex="0" data-img="assets/photos/cookie-06.webp">
+          <img src="assets/photos/cookie-06.webp" alt="עוגייה עם ציפוי שוקולד וסוכריות צבעוניות" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: -4deg" tabindex="0" data-img="assets/photos/cookie-07.webp">
+          <img src="assets/photos/cookie-07.webp" alt="עוגייה עם חתיכת שוקולד וכדורי שוקולד" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: 2.5deg" tabindex="0" data-img="assets/photos/cookie-08.webp">
+          <img src="assets/photos/cookie-08.webp" alt="עוגייה עם סוכריות וסוכר צבעוני בשוליים" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: -1deg" tabindex="0" data-img="assets/photos/cookie-09.webp">
+          <img src="assets/photos/cookie-09.webp" alt="עוגייה עם ביסקוויט לוטוס וכדורי שוקולד לבן" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: 3deg" tabindex="0" data-img="assets/photos/cookie-10.webp">
+          <img src="assets/photos/cookie-10.webp" alt="עוגייה עם סוכריות צבעוניות בשורות" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: -3.5deg" tabindex="0" data-img="assets/photos/cookie-11.webp">
+          <img src="assets/photos/cookie-11.webp" alt="עוגייה עם ציפוי שוקולד מלא וסוכריות" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: 1.5deg" tabindex="0" data-img="assets/photos/cookie-12.webp">
+          <img src="assets/photos/cookie-12.webp" alt="עוגייה עם שוקולד וביסקוויט שבור" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="polaroid" role="listitem" style="--rotate: -2deg" tabindex="0" data-img="assets/photos/cookie-13.webp">
+          <img src="assets/photos/cookie-13.webp" alt="עוגייה עם ציפוי שוקולד וביסקוויט" width="600" height="600" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Dialog -->
+  <dialog class="lightbox" aria-label="תמונה מוגדלת">
+    <button class="lightbox-close" aria-label="סגור תמונה">&times;</button>
+    <img src="" alt="" id="lightbox-img">
+  </dialog>
+
+  <!-- ===== DUBAI CHOCOLATE ===== -->
+  <section class="dubai-section" aria-labelledby="dubai-title">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 id="dubai-title">שוקולד דובאי</h2>
+        <p>שוקולד דובאי ביתי &mdash; עשיר, מפנק, ובלתי נשכח</p>
+      </div>
+
+      <div class="dubai-products">
+        <div class="dubai-card">
+          <img
+            src="assets/photos/dubai-chocolate.webp"
+            alt="טבליית שוקולד דובאי בעיצוב גיאומטרי"
+            width="392"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          >
+          <h3>טבליה שלמה</h3>
+          <p>טבליית שוקולד דובאי מלאה</p>
+          <div class="price-tag">40 &#8362;</div>
+        </div>
+
+        <div class="dubai-card">
+          <div class="placeholder-img" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01"/></svg>
+            <span>תמונה בקרוב</span>
+          </div>
+          <h3>קוביה גדולה</h3>
+          <p>קוביית שוקולד דובאי בודדת</p>
+          <div class="price-tag">6 &#8362;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ORDER FORM ===== -->
+  <section class="order-section" id="order" aria-labelledby="order-title">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 id="order-title">הזמנה</h2>
+        <p>בחרו מה אתם רוצים ומלאו את הפרטים</p>
+      </div>
+
+      <form class="order-form" id="orderForm" novalidate>
+        <!-- Hidden Web3Forms fields -->
+        <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+        <input type="hidden" name="subject" value="הזמנה חדשה מאתר מתוקים בקטנה!">
+        <input type="hidden" name="from_name" value="מתוקים בקטנה - אתר הזמנות">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="message" id="orderMessage">
+
+        <div class="form-group">
+          <label for="name">שם מלא <span class="required" aria-label="שדה חובה">*</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="השם שלכם">
+          <div class="form-error" id="name-error" role="alert">נא למלא שם מלא</div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">טלפון <span class="required" aria-label="שדה חובה">*</span></label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="050-1234567" pattern="[0-9\-\+\s]{9,13}">
+          <div class="form-error" id="phone-error" role="alert">נא למלא מספר טלפון תקין</div>
+        </div>
+
+        <div class="form-group">
+          <label>מה להכין?</label>
+          <div class="product-selector" id="productSelector"></div>
+          <div class="form-error" id="products-error" role="alert">נא לבחור לפחות מוצר אחד</div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">הערות (אלרגיות, בקשות מיוחדות)</label>
+          <textarea id="notes" name="notes" placeholder="כתבו כאן אם יש משהו שחשוב לנו לדעת..."></textarea>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary" aria-live="polite" aria-atomic="true" id="orderSummary">
+          <div class="summary-title">סיכום הזמנה</div>
+          <div id="summaryLines"></div>
+          <div class="summary-empty" id="summaryEmpty">עדיין לא בחרתם כלום</div>
+          <div class="summary-total hidden" id="summaryTotal">
+            <span>סה״כ</span>
+            <span id="totalPrice">0 &#8362;</span>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn" disabled>שלחו הזמנה</button>
+      </form>
+
+      <!-- Confirmation (hidden by default) -->
+      <div class="confirmation" id="confirmation" role="status">
+        <div class="confirm-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>ההזמנה התקבלה!</h2>
+        <p>תודה שהזמנתם ממתוקים בקטנה. אוריאן תתאם אתכם בהקדם.</p>
+
+        <div class="confirm-summary" id="confirmSummary"></div>
+
+        <div class="paybox-section">
+          <h3>תשלום דרך PayBox</h3>
+          <ol class="paybox-steps">
+            <li>לחצו על הכפתור למטה כדי לפתוח את PayBox</li>
+            <li>שלמו את הסכום שמופיע בסיכום ההזמנה</li>
+            <li>אוריאן תאשר ותתאם אתכם משלוח</li>
+          </ol>
+          <!-- PayBox link placeholder - Tom will provide the real URL -->
+          <a href="#paybox-placeholder" class="paybox-btn" id="payboxBtn" target="_blank" rel="noopener">
+            שלמו דרך PayBox
+          </a>
+        </div>
+
+        <button class="new-order-btn" id="newOrderBtn">הזמנה חדשה</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" role="contentinfo">
+    <img src="assets/logo.webp" alt="" class="footer-logo" aria-hidden="true" width="60" height="33">
+    <p class="footer-delivery">משלוחים בקדימה בלבד</p>
+    <p>מתוקים בקטנה &copy; 2026</p>
+    <p>נבנה באהבה</p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    /* ===== PRODUCT CONFIGURATION ===== */
+    /* To update prices or add products, edit this array: */
+    const PRODUCTS = [
+      { id: 'cookies', name: 'עוגיות', price: 12, max: 20, unit: 'עוגייה' },
+      { id: 'dubai-bar', name: 'שוקולד דובאי - טבליה', price: 40, max: 10, unit: 'טבליה' },
+      { id: 'dubai-cube', name: 'שוקולד דובאי - קוביה גדולה', price: 6, max: 20, unit: 'קוביה' },
+    ];
+
+    /* Web3Forms access key - replace after setup */
+    const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY_HERE';
+
+    /* PayBox URL - Tom will provide */
+    const PAYBOX_URL = '#paybox-placeholder';
+
+    /* ===== STATE ===== */
+    const quantities = {};
+    PRODUCTS.forEach(p => quantities[p.id] = 0);
+
+    /* ===== DOM REFERENCES ===== */
+    const form = document.getElementById('orderForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const summaryLines = document.getElementById('summaryLines');
+    const summaryEmpty = document.getElementById('summaryEmpty');
+    const summaryTotal = document.getElementById('summaryTotal');
+    const totalPrice = document.getElementById('totalPrice');
+    const confirmation = document.getElementById('confirmation');
+    const confirmSummary = document.getElementById('confirmSummary');
+    const orderMessage = document.getElementById('orderMessage');
+    const payboxBtn = document.getElementById('payboxBtn');
+
+    /* ===== BUILD PRODUCT SELECTOR ===== */
+    const selectorContainer = document.getElementById('productSelector');
+
+    PRODUCTS.forEach(product => {
+      const row = document.createElement('div');
+      row.className = 'product-row';
+      row.id = `row-${product.id}`;
+      row.innerHTML = `
+        <div class="product-info">
+          <div class="product-name">${product.name}</div>
+          <div class="product-price">${product.price} &#8362; / ${product.unit}</div>
+        </div>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn" data-action="decrease" data-product="${product.id}" aria-label="הפחת ${product.unit}">−</button>
+          <span class="qty-display" id="qty-${product.id}" aria-live="polite" aria-label="כמות ${product.name}">0</span>
+          <button type="button" class="qty-btn" data-action="increase" data-product="${product.id}" aria-label="הוסף ${product.unit}">+</button>
+        </div>
+      `;
+      selectorContainer.appendChild(row);
+    });
+
+    /* ===== QUANTITY LOGIC ===== */
+    selectorContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('.qty-btn');
+      if (!btn) return;
+
+      const productId = btn.dataset.product;
+      const action = btn.dataset.action;
+      const product = PRODUCTS.find(p => p.id === productId);
+
+      if (action === 'increase' && quantities[productId] < product.max) {
+        quantities[productId]++;
+      } else if (action === 'decrease' && quantities[productId] > 0) {
+        quantities[productId]--;
+      }
+
+      updateUI();
+    });
+
+    /* Handle keyboard on stepper */
+    selectorContainer.addEventListener('keydown', (e) => {
+      const btn = e.target.closest('.qty-btn');
+      if (!btn) return;
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        btn.click();
+      }
+    });
+
+    /* ===== UPDATE UI ===== */
+    function updateUI() {
+      let total = 0;
+      let hasItems = false;
+      let lines = '';
+
+      PRODUCTS.forEach(product => {
+        const qty = quantities[product.id];
+        const display = document.getElementById(`qty-${product.id}`);
+        const row = document.getElementById(`row-${product.id}`);
+        display.textContent = qty;
+
+        /* Update stepper button states */
+        const decreaseBtn = row.querySelector('[data-action="decrease"]');
+        const increaseBtn = row.querySelector('[data-action="increase"]');
+        decreaseBtn.disabled = qty === 0;
+        increaseBtn.disabled = qty >= product.max;
+
+        /* Highlight active rows */
+        row.classList.toggle('active', qty > 0);
+
+        if (qty > 0) {
+          hasItems = true;
+          const subtotal = qty * product.price;
+          total += subtotal;
+          lines += `<div class="summary-line"><span>${product.name} x ${qty}</span><span>${subtotal} &#8362;</span></div>`;
+        }
+      });
+
+      summaryLines.innerHTML = lines;
+      summaryEmpty.style.display = hasItems ? 'none' : 'block';
+      summaryTotal.classList.toggle('hidden', !hasItems);
+      totalPrice.innerHTML = `${total} &#8362;`;
+      submitBtn.disabled = !hasItems;
+    }
+
+    /* ===== FORM VALIDATION ===== */
+    function validateForm() {
+      let valid = true;
+
+      const name = document.getElementById('name');
+      const phone = document.getElementById('phone');
+      const nameError = document.getElementById('name-error');
+      const phoneError = document.getElementById('phone-error');
+      const productsError = document.getElementById('products-error');
+
+      /* Reset errors */
+      nameError.classList.remove('visible');
+      phoneError.classList.remove('visible');
+      productsError.classList.remove('visible');
+
+      if (!name.value.trim()) {
+        nameError.classList.add('visible');
+        name.setAttribute('aria-describedby', 'name-error');
+        valid = false;
+      }
+
+      const phoneVal = phone.value.replace(/[\s\-]/g, '');
+      if (!phoneVal || phoneVal.length < 9) {
+        phoneError.classList.add('visible');
+        phone.setAttribute('aria-describedby', 'phone-error');
+        valid = false;
+      }
+
+      const hasProducts = PRODUCTS.some(p => quantities[p.id] > 0);
+      if (!hasProducts) {
+        productsError.classList.add('visible');
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    /* ===== BUILD EMAIL MESSAGE ===== */
+    function buildMessage() {
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      let total = 0;
+      let lines = [];
+
+      PRODUCTS.forEach(p => {
+        const qty = quantities[p.id];
+        if (qty > 0) {
+          const subtotal = qty * p.price;
+          total += subtotal;
+          lines.push(`${p.name}: ${qty} x ${p.price}₪ = ${subtotal}₪`);
+        }
+      });
+
+      return [
+        `הזמנה חדשה מאתר מתוקים בקטנה!`,
+        ``,
+        `שם: ${name}`,
+        `טלפון: ${phone}`,
+        ``,
+        `פירוט הזמנה:`,
+        ...lines.map(l => `- ${l}`),
+        ``,
+        `סה"כ: ${total}₪`,
+        notes ? `\nהערות: ${notes}` : '',
+      ].join('\n');
+    }
+
+    /* ===== FORM SUBMIT ===== */
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (!validateForm()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'שולח...';
+
+      const message = buildMessage();
+      orderMessage.value = message;
+
+      /* Update access key in form */
+      form.querySelector('[name="access_key"]').value = WEB3FORMS_KEY;
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData,
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          showConfirmation();
+        } else {
+          throw new Error(result.message || 'שגיאה בשליחה');
+        }
+      } catch (error) {
+        /* Fallback: offer mailto */
+        const mailto = `mailto:oriangagiladi@gmail.com?subject=${encodeURIComponent('הזמנה חדשה')}&body=${encodeURIComponent(message)}`;
+        const tryMailto = confirm('אופס, הייתה בעיה בשליחה.\nלנסות לשלוח דרך מייל?');
+        if (tryMailto) {
+          window.location.href = mailto;
+        }
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'שלחו הזמנה';
+      }
+    });
+
+    /* ===== SHOW CONFIRMATION ===== */
+    function showConfirmation() {
+      form.style.display = 'none';
+      confirmation.classList.add('show');
+
+      /* Build confirmation summary */
+      let total = 0;
+      let html = '';
+      PRODUCTS.forEach(p => {
+        const qty = quantities[p.id];
+        if (qty > 0) {
+          const subtotal = qty * p.price;
+          total += subtotal;
+          html += `<div class="summary-line"><span>${p.name} x ${qty}</span><span>${subtotal} &#8362;</span></div>`;
+        }
+      });
+      html += `<div class="summary-total"><span>סה״כ לתשלום</span><span>${total} &#8362;</span></div>`;
+      confirmSummary.innerHTML = html;
+
+      /* Set PayBox link */
+      payboxBtn.href = PAYBOX_URL;
+
+      /* Scroll to confirmation */
+      confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /* ===== NEW ORDER ===== */
+    document.getElementById('newOrderBtn').addEventListener('click', () => {
+      PRODUCTS.forEach(p => quantities[p.id] = 0);
+      form.reset();
+      updateUI();
+      form.style.display = 'block';
+      confirmation.classList.remove('show');
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      submitBtn.textContent = 'שלחו הזמנה';
+    });
+
+    /* ===== LIGHTBOX ===== */
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.querySelector('.lightbox-close');
+
+    document.querySelectorAll('.polaroid').forEach(card => {
+      card.addEventListener('click', () => {
+        const src = card.dataset.img;
+        const alt = card.querySelector('img').alt;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt;
+        lightbox.showModal();
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.click();
+        }
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    /* ===== INITIAL STATE ===== */
+    updateUI();
+  </script>
+</body>
+</html>
